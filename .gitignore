@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Orders saved at runtime (customer data)
+orders/
+
+# Editor
+.vscode/
