@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - GamingShop{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"> Contact</h2>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">GamingShop SRL</h5>
+        <hr>
+        <p> <strong>Address:</strong> Bd. Iuliu Maniu 1-3, Bucharest, Sector 6</p>
+        <p> <strong>Phone:</strong> +40767 123 4567</p>
+        <p> <strong>Email:</strong> contact@gamingshop.ro</p>
+        <p> <strong>Schedule:</strong> Monday–Friday, 09:00–18:00</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Send us a message</h5>
+        <hr>
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control" placeholder="Your name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" placeholder="email@example.ro">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea class="form-control" rows="3" placeholder="Write your message"></textarea>
+        </div>
+        <button class="btn btn-primary w-100">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

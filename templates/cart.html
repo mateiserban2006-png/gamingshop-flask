@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Cart - GamingShop{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Your shopping cart</h2>
+
+{% if cart_items %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Product</th>
+        <th class="text-center">Quantity</th>
+        <th class="text-end">Unit price</th>
+        <th class="text-end">Subtotal</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in cart_items %}
+      <tr>
+        <td>
+          <div class="d-flex align-items-center gap-3">
+            <img
+              src="{{ url_for('static', filename='images/' + item.image) }}"
+              width="60" height="45" style="object-fit:cover; border-radius:6px;"
+              onerror="this.src='https://placehold.co/60x45?text=img'">
+            <span class="fw-semibold">{{ item.name }}</span>
+          </div>
+        </td>
+        <td class="text-center">{{ item.qty }}</td>
+        <td class="text-end">{{ "%.2f" | format(item.price) }} LEI</td>
+        <td class="text-end fw-bold">{{ "%.2f" | format(item.price * item.qty) }} LEI</td>
+        <td class="text-center">
+          <a href="/cart/remove-item?id={{ item.id }}" class="btn btn-danger btn-sm">✕ Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr class="table-secondary">
+        <td colspan="3" class="text-end fw-bold fs-5">Total:</td>
+        <td class="text-end fw-bold fs-5 text-primary">{{ "%.2f" | format(total) }} LEI</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<div class="d-flex justify-content-between mt-3">
+  <a href="/" class="btn btn-outline-secondary">← Continue shopping</a>
+  <a href="/checkout" class="btn btn-success btn-lg">Complete the order →</a>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+  <p class="fs-4 text-muted">Your cart is empty</p>
+  <a href="/" class="btn btn-primary">← Back to products</a>
+</div>
+{% endif %}
+{% endblock %}

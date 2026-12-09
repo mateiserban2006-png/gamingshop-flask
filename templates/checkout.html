@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - GamingShop{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Complete the order</h2>
+
+{% if cart_items %}
+<div class="card mb-4 shadow-sm">
+  <div class="card-header bg-dark text-white fw-bold">Order summary</div>
+  <div class="card-body p-0">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Product</th>
+          <th class="text-center">Qty.</th>
+          <th class="text-end">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart_items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td class="text-center">{{ item.qty }}</td>
+          <td class="text-end">{{ "%.2f" | format(item.price * item.qty) }} LEI</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr class="table-secondary fw-bold">
+          <td colspan="2" class="text-end">Total payment:</td>
+          <td class="text-end text-primary">{{ "%.2f" | format(total) }} LEI</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-dark text-white fw-bold">Delivery details</div>
+  <div class="card-body">
+    <form method="POST" action="/checkout">
+      <div class="mb-3">
+        <label class="form-label">Full name *</label>
+        <input type="text" name="full_name" class="form-control" placeholder="Ex: John Smith" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email *</label>
+        <input type="email" name="email" class="form-control" placeholder="email@exemple.ro" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone *</label>
+        <input type="tel" name="phone" class="form-control" placeholder="07xxxxxxxx" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Delivery address *</label>
+        <textarea name="address" class="form-control" rows="3" placeholder="Street, number, city, county" required></textarea>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Payment method *</label>
+        <div class="d-flex gap-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment_method" id="pay_card" value="card" checked>
+            <label class="form-check-label" for="pay_card">Card</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment_method" id="pay_bank" value="bank_transfer">
+            <label class="form-check-label" for="pay_bank">Bank transfer</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment_method" id="pay_cash" value="cash">
+            <label class="form-check-label" for="pay_cash">Cash</label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success btn-lg w-100">Place your order</button>
+    </form>
+  </div>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+  <p class="fs-4 text-muted">You have no products in your cart..</p>
+  <a href="/" class="btn btn-primary">← Back to products</a>
+</div>
+{% endif %}
+{% endblock %}
